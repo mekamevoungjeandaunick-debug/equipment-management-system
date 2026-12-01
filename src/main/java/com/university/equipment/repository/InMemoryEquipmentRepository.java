@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.university.equipment.exception.EquipmentNotFoundException;
 import com.university.equipment.model.Equipment;
 
 public class InMemoryEquipmentRepository
@@ -20,7 +21,15 @@ public class InMemoryEquipmentRepository
 
     @Override
     public Equipment findById(int id) {
-        return equipmentMap.get(id);
+        Equipment equipment = equipmentMap.get(id);
+
+        if (equipment == null) {
+            throw new EquipmentNotFoundException(
+                    "Equipment with ID " + id + " was not found."
+            );
+        }
+
+        return equipment;
     }
 
     @Override
@@ -30,6 +39,7 @@ public class InMemoryEquipmentRepository
 
     @Override
     public void delete(int id) {
+        findById(id);
         equipmentMap.remove(id);
     }
 }
