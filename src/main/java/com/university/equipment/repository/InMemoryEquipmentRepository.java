@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.Map;
 
 import com.university.equipment.exception.EquipmentNotFoundException;
+import com.university.equipment.model.Category;
 import com.university.equipment.model.Equipment;
+import com.university.equipment.model.Status;
 
 public class InMemoryEquipmentRepository
         implements EquipmentRepository {
@@ -41,5 +43,21 @@ public class InMemoryEquipmentRepository
     public void delete(int id) {
         findById(id);
         equipmentMap.remove(id);
+    }
+
+    @Override
+    public List<Equipment> findByStatus(Status status) {
+        return equipmentMap.values()
+                .stream()
+                .filter(e -> e.getStatus() == status)
+                .toList();
+    }
+
+    @Override
+    public List<Equipment> findByCategory(Category category) {
+        return equipmentMap.values()
+                .stream()
+                .filter(e -> e.getCategory() == category)
+                .toList();
     }
 }
