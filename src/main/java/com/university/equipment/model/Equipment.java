@@ -8,6 +8,7 @@ public abstract class Equipment {
     private String name;
     private final Category category;
     private Status status;
+    private String borrower;
 
     public Equipment(
             int id,
@@ -48,6 +49,14 @@ public abstract class Equipment {
 
     public void setStatus(Status status) {
         this.status = Objects.requireNonNull(status);
+    }
+
+    public String getBorrower() {
+        return borrower;
+    }
+
+    public void setBorrower(String borrower) {
+        this.borrower = borrower;
     }
 
     @Override
